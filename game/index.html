@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palm Loop Kart GP — 8-kart item racer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: linear-gradient(180deg, #0d2b3e, #14532d 70%, #0b3d20);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+  main { width: min(1280px, 100vw); padding: 10px; }
+  canvas { width: 100%; height: auto; display: block; border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.55); background: #37a24b; touch-action: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between; padding: 12px 4px 2px; }
+  .bar p { margin: 0; font-size: 15px; color: #d9f2e2; }
+  .bar b { color: #ffd93f; }
+  button { font: 700 15px system-ui; border: 0; border-radius: 999px;
+    padding: 10px 18px; background: #ffd93f; color: #17202e; cursor: pointer; }
+  button:hover { background: #ffe27a; }
+  button.ghost { background: rgba(255,255,255,.16); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="game" width="1280" height="720" aria-label="Palm Loop Kart GP game canvas"></canvas>
+  <div class="bar">
+    <p><b>Palm Loop Kart GP</b> — 8 karts, 3 laps. <b>WASD/Arrows</b> drive ·
+      <b>Shift</b> drift for a boost · <b>Space</b> use item · hold <b>mouse</b> to steer ·
+      grab <b>?</b> boxes, dodge peels, try the plank shortcut.</p>
+    <div>
+      <button id="btn-item" type="button">Use item</button>
+      <button id="btn-pause" class="ghost" type="button">Pause (P)</button>
+      <button id="btn-mute" class="ghost" type="button">Mute (M)</button>
+      <button id="btn-restart" type="button">Restart (R)</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
